@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusMart UMS — Student Marketplace</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        ums: {
+                            navy: '#123163',
+                            dark: '#0c2246',
+                            gold: '#f5c542',
+                            goldHover: '#e0b02f',
+                            light: '#f0f4f8',
+                            accent: '#2b6cb0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .page-view { display: none; animation: fadeIn 0.25s ease-in-out; }
+        .page-view.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col min-h-screen">
+
+    <!-- ================= TOP NAVIGATION BAR ================= -->
+    <header class="bg-ums-navy text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <button onclick="navigate('home')" class="flex items-center space-x-2 text-left focus:outline-none">
+                <span class="font-extrabold tracking-tight text-lg sm:text-xl">CAMPUSMART</span>
+                <span class="hidden sm:inline-block text-[10px] font-semibold bg-ums-gold text-ums-navy px-2 py-0.5 rounded-full">UMS</span>
+            </button>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <button onclick="navigate('home')" class="nav-link hover:text-ums-gold transition" data-page="home">Home</button>
+                <button onclick="navigate('marketplace')" class="nav-link hover:text-ums-gold transition" data-page="marketplace">Marketplace</button>
+                <button onclick="navigate('sell')" class="nav-link hover:text-ums-gold transition" data-page="sell">Sell</button>
+            </nav>
+
+            <!-- Right Icons (Cart & Profile) -->
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <button onclick="navigate('checkout')" class="relative p-2 hover:bg-ums-dark rounded-full transition" title="Shopping Cart">
+                    <i class="fa-solid fa-cart-shopping text-lg"></i>
+                    <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-ums-gold text-ums-navy text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">1</span>
+                </button>
+                <button onclick="navigate('profile')" class="w-9 h-9 rounded-full bg-white/10 border-2 border-ums-gold flex items-center justify-center overflow-hidden hover:scale-105 transition" title="My Profile">
+                    <i class="fa-solid fa-user text-sm text-ums-gold"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Bottom-of-Header Nav -->
+        <div class="md:hidden flex justify-around bg-ums-dark py-2 text-xs font-medium border-t border-white/10">
+            <button onclick="navigate('home')" class="px-3 py-1 hover:text-ums-gold">Home</button>
+            <button onclick="navigate('marketplace')" class="px-3 py-1 hover:text-ums-gold">Marketplace</button>
+            <button onclick="navigate('sell')" class="px-3 py-1 hover:text-ums-gold">Sell</button>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT CONTAINER ================= -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================== 01 HOME PAGE ==================== -->
+        <section id="page-home" class="page-view active space-y-8">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-slate-100 to-blue-50 border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-4 max-w-xl w-full">
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-ums-navy leading-tight">
+                        Find affordable study essentials
+                    </h1>
+                    <p class="text-slate-600 text-sm sm:text-base">
+                        Buy, sell and rent academic items within your campus. Safe, fast, and made for UMS students.
+                    </p>
+                    <!-- Search Bar -->
+                    <form onsubmit="handleHomeSearch(event)" class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <div class="relative flex-grow">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input id="home-search-input" type="text" placeholder="Search products or course codes..." 
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-ums-navy text-sm shadow-sm">
+                        </div>
+                        <button type="submit" class="bg-ums-gold hover:bg-ums-goldHover text-ums-navy font-bold px-6 py-3 rounded-xl shadow-sm transition whitespace-nowrap">
+                            Explore marketplace
+                        </button>
+                    </form>
+                </div>
+                <div class="hidden md:flex flex-col items-center justify-center bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center w-64">
+                    <div class="w-16 h-16 rounded-full bg-blue-100 text-ums-navy flex items-center justify-center text-3xl mb-3">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <p class="font-bold text-ums-navy">UMS Campus Hub</p>
+                    <p class="text-xs text-slate-500 mt-1">Trusted by students across KK & Labuan campuses.</p>
+                </div>
+            </div>
+
+            <!-- Browse Categories -->
+            <div class="space-y-4">
+                <h2 class="text-lg font-bold text-ums-navy">Browse categories</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <button onclick="filterByCategoryAndGo('Books')" class="bg-slate-200/70 hover:bg-ums-navy hover:text-white transition rounded-xl p-5 font-semibold text-ums-navy flex items-center justify-center gap-3 shadow-sm">
+                        <i class="fa-solid fa-book"></i> Books
+                    </button>
+                    <button onclick="filterByCategoryAndGo('UMS Attire')" class="bg-slate-200/70 hover:bg-ums-navy hover:text-white transition rounded-xl p-5 font-semibold text-ums-navy flex items-center justify-center gap-3 shadow-sm">
+                        <i class="fa-solid fa-shirt"></i> UMS Attire
+                    </button>
+                    <button onclick="filterByCategoryAndGo('Learning equipment')" class="bg-slate-200/70 hover:bg-ums-navy hover:text-white transition rounded-xl p-5 font-semibold text-ums-navy flex items-center justify-center gap-3 shadow-sm">
+                        <i class="fa-solid fa-calculator"></i> Learning equipment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Popular Items -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-bold text-ums-navy">Popular items</h2>
+                    <button onclick="navigate('marketplace')" class="text-sm font-semibold text-ums-accent hover:underline">View all &rarr;</button>
+                </div>
+                <div id="home-popular-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 02 MARKETPLACE / SEARCH ==================== -->
+        <section id="page-marketplace" class="page-view space-y-6">
+            <div>
+                <h1 class="text-2xl font-bold text-ums-navy">Marketplace</h1>
+                <p class="text-sm text-slate-500">Browse, filter and compare campus listings</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input id="market-search-input" type="text" placeholder="Search by product name or course code (e.g. IE12103)..." 
+                    class="flex-grow px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-ums-navy text-sm">
+                <button onclick="renderMarketplace()" class="bg-ums-navy hover:bg-ums-dark text-white font-semibold px-6 py-3 rounded-xl transition">
+                    Search
+                </button>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- Sidebar Filters -->
+                <aside class="lg:w-64 flex-shrink-0 bg-white border border-slate-200 rounded-2xl p-5 space-y-6 h-fit shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-ums-navy text-sm uppercase tracking-wider">Filters</h3>
+                        <button onclick="resetFilters()" class="text-xs text-ums-accent hover:underline">Reset</button>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="space-y-2">
+                        <p class="text-sm font-semibold text-slate-700">Category</p>
+                        <label class="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+                            <input type="checkbox" value="Books" class="cat-filter rounded text-ums-navy focus:ring-ums-navy" onchange="renderMarketplace()"> Books
+                        </label>
+                        <label class="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+                            <input type="checkbox" value="UMS Attire" class="cat-filter rounded text-ums-navy focus:ring-ums-navy" onchange="renderMarketplace()"> UMS Attire
+                        </label>
+                        <label class="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+                            <input type="checkbox" value="Learning equipment" class="cat-filter rounded text-ums-navy focus:ring-ums-navy" onchange="renderMarketplace()"> Learning equipment
+                        </label>
+                    </div>
+
+                    <!-- Course Code -->
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-slate-700 block">Course code</label>
+                        <input id="filter-course" type="text" placeholder="e.g. IE12103" oninput="renderMarketplace()"
+                            class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-ums-navy">
+                    </div>
+
+                    <!-- Max Price Range -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm font-semibold text-slate-700">
+                            <span>Max Price</span>
+                            <span id="price-label" class="text-ums-navy">RM 150</span>
+                        </div>
+                        <input id="filter-price" type="range" min="10" max="150" value="150" oninput="updatePriceFilter(this.value)"
+                            class="w-full accent-ums-navy cursor-pointer">
+                        <div class="flex justify-between text-xs text-slate-400">
+                            <span>RM 10</span>
+                            <span>RM 150</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Listings Grid -->
+                <div class="flex-grow">
+                    <div id="market-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                    <div id="market-empty" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+                        <i class="fa-solid fa-box-open text-4xl text-slate-300 mb-3"></i>
+                        <p class="font-semibold text-slate-600">No items match your filters.</p>
+                        <button onclick="resetFilters()" class="mt-3 text-sm text-ums-accent font-semibold hover:underline">Clear all filters</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 03 PRODUCT DETAILS ==================== -->
+        <section id="page-details" class="page-view space-y-6">
+            <button onclick="navigate('marketplace')" class="text-sm font-semibold text-slate-600 hover:text-ums-navy flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i> Back to Marketplace
+            </button>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Left: Image -->
+                <div class="space-y-4">
+                    <div class="bg-slate-100 rounded-xl p-6 flex items-center justify-center border border-slate-200">
+                        <img id="detail-img" src="" alt="Product" class="max-h-72 object-contain rounded-lg shadow-sm"
+                             onerror="this.src='https://placehold.co/400x400/e2e8f0/123163?text=No+Image'">
+                    </div>
+                    <div class="flex items-center justify-between text-sm bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span><strong>Condition:</strong> <span id="detail-condition" class="text-ums-navy"></span></span>
+                        <span><strong>Seller:</strong> <span id="detail-seller">UMS Student</span></span>
+                    </div>
+                </div>
+
+                <!-- Right: Details -->
+                <div class="flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div>
+                            <span id="detail-category" class="inline-block text-xs font-bold bg-blue-100 text-ums-navy px-3 py-1 rounded-full mb-2"></span>
+                            <span id="detail-course" class="inline-block text-xs font-bold bg-amber-100 text-amber-800 px-3 py-1 rounded-full mb-2 ml-1"></span>
+                            <h1 id="detail-title" class="text-2xl sm:text-3xl font-extrabold text-ums-navy"></h1>
+                        </div>
+                        <p id="detail-price" class="text-3xl font-extrabold text-slate-900"></p>
+                        
+                        <div class="border-t border-slate-100 pt-4">
+                            <h3 class="text-sm font-bold text-slate-700 mb-1">Description</h3>
+                            <p id="detail-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                        </div>
+
+                        <div class="border-t border-slate-100 pt-4">
+                            <h3 class="text-sm font-bold text-slate-700 mb-1">Contact seller</h3>
+                            <p class="text-sm font-mono bg-slate-50 inline-block px-3 py-1.5 rounded-lg border border-slate-200">
+                                <i class="fa-brands fa-whatsapp text-green-600 mr-2"></i><span id="detail-phone">011 2556 7894</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <button id="detail-add-btn" class="w-full bg-ums-navy hover:bg-ums-dark text-white font-bold py-3.5 rounded-xl shadow transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i> Add to cart
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 04 SELL / LIST ITEM ==================== -->
+        <section id="page-sell" class="page-view space-y-6">
+            <div>
+                <h1 class="text-2xl font-bold text-ums-navy">Sell / List Item</h1>
+                <p class="text-sm text-slate-500">Turn your used textbooks or equipment into cash</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <form onsubmit="handleSellSubmit(event)" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Left: Preview Image -->
+                    <div class="md:col-span-1 flex flex-col items-center justify-center bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-6 text-center">
+                        <i class="fa-solid fa-camera text-3xl text-slate-400 mb-2"></i>
+                        <p class="text-sm font-semibold text-slate-600">Item Photo</p>
+                        <p class="text-xs text-slate-400 mt-1">Prototype automatically assigns a clean placeholder image.</p>
+                    </div>
+
+                    <!-- Right: Form Inputs -->
+                    <div class="md:col-span-2 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Product name *</label>
+                                <input id="sell-name" type="text" required placeholder="e.g. Calculus Textbook" 
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ums-navy">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Price (RM) *</label>
+                                <input id="sell-price" type="number" min="1" step="0.5" required placeholder="e.g. 30" 
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ums-navy">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Course code (Optional)</label>
+                                <input id="sell-course" type="text" placeholder="e.g. IE12103" 
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ums-navy">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Category *</label>
+                                <select id="sell-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-ums-navy">
+                                    <option value="Books">Books</option>
+                                    <option value="UMS Attire">UMS Attire</option>
+                                    <option value="Learning equipment">Learning equipment</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Condition *</label>
+                            <select id="sell-condition" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-ums-navy">
+                                <option value="Like New">Like New</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Description *</label>
+                            <textarea id="sell-desc" rows="3" required placeholder="Describe the item condition and details..."
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ums-navy"></textarea>
+                        </div>
+
+                        <div class="flex justify-end pt-2">
+                            <button type="submit" class="bg-ums-gold hover:bg-ums-goldHover text-ums-navy font-bold px-8 py-3 rounded-xl shadow transition">
+                                Publish listing
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== 05 AI ASSISTANT ==================== -->
+        <section id="page-ai" class="page-view space-y-6">
+            <div>
+                <h1 class="text-2xl font-bold text-ums-navy flex items-center gap-2">
+                    <i class="fa-solid fa-robot text-ums-accent"></i> CampusMart AI Assistant
+                </h1>
+                <p class="text-sm text-slate-500">Ask about course materials, sizes or your budget.</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col h-[500px] overflow-hidden">
+                <!-- Chat Messages Area -->
+                <div id="ai-chat-messages" class="flex-grow p-5 overflow-y-auto space-y-4 bg-slate-50">
+                    <!-- Welcome Message -->
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-ums-navy text-white flex items-center justify-center flex-shrink-0 text-xs">
+                            <i class="fa-solid fa-sparkles"></i>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none px-4 py-3 text-sm shadow-sm max-w-[85%]">
+                            Hello! What course materials are you looking for? Try typing something like <strong>"I need books for IE12103 under RM30"</strong> or <strong>"calculator"</strong>.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <form onsubmit="handleAiSubmit(event)" class="p-4 bg-white border-t border-slate-200 flex gap-3">
+                    <input id="ai-input" type="text" placeholder="Type a course code or item request..." 
+                        class="flex-grow px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ums-navy">
+                    <button type="submit" class="bg-ums-navy hover:bg-ums-dark text-white font-bold px-6 py-3 rounded-xl transition">
+                        SEND
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== 06 CHECKOUT & CART ==================== -->
+        <section id="page-checkout" class="page-view space-y-6">
+            <div>
+                <h1 class="text-2xl font-bold text-ums-navy">Shopping cart</h1>
+                <p class="text-sm text-slate-500">Review your items and arrange campus meetup</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Cart Items List -->
+                <div class="lg:col-span-2 space-y-4" id="cart-items-container">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Order Summary -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm h-fit space-y-4">
+                    <h2 class="text-lg font-bold text-ums-navy border-b border-slate-100 pb-3">Order summary</h2>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-600">Subtotal</span>
+                        <span id="cart-subtotal" class="font-bold text-ums-navy">RM0.00</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-600">Delivery / meetup</span>
+                        <span class="font-semibold text-slate-700">Arrange</span>
+                    </div>
+                    <div class="border-t border-slate-100 pt-3 flex justify-between text-base">
+                        <span class="font-bold text-slate-900">Total</span>
+                        <span id="cart-total" class="font-extrabold text-ums-navy">RM0.00</span>
+                    </div>
+                    <button onclick="handleCheckout()" class="w-full bg-ums-gold hover:bg-ums-goldHover text-ums-navy font-bold py-3 rounded-xl shadow transition">
+                        Continue to checkout
+                    </button>
+                    <p class="text-[11px] text-slate-400 text-center">Note: Checkout is a prototype flow; payment integration can be added later.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 07 MY PROFILE ==================== -->
+        <section id="page-profile" class="page-view space-y-6">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center gap-6">
+                <div class="w-24 h-24 rounded-full bg-blue-100 border-4 border-ums-navy flex items-center justify-center text-4xl text-ums-navy">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div class="text-center sm:text-left space-y-1">
+                    <h1 class="text-2xl font-extrabold text-ums-navy">Student Name</h1>
+                    <p class="font-semibold text-slate-700">UMS Student</p>
+                    <p class="text-sm text-slate-500">student@ums.edu.my</p>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h2 class="text-lg font-bold text-ums-navy">Account Menu</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white border border-slate-200 rounded-xl p-5 hover:border-ums-navy transition cursor-pointer shadow-sm" onclick="showToast('Personal information editor coming soon!')">
+                        <h3 class="font-bold text-ums-navy text-sm mb-1">Personal Information</h3>
+                        <p class="text-xs text-slate-500">Edit name and contact details.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-5 hover:border-ums-navy transition cursor-pointer shadow-sm" onclick="showToast('No past orders yet.')">
+                        <h3 class="font-bold text-ums-navy text-sm mb-1">My Orders</h3>
+                        <p class="text-xs text-slate-500">View and track items you have purchased.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-5 hover:border-ums-navy transition cursor-pointer shadow-sm" onclick="navigate('marketplace')">
+                        <h3 class="font-bold text-ums-navy text-sm mb-1">My Listings</h3>
+                        <p class="text-xs text-slate-500">Manage the items you have posted for sale.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-5 hover:border-ums-navy transition cursor-pointer shadow-sm" onclick="showToast('Account preferences updated.')">
+                        <h3 class="font-bold text-ums-navy text-sm mb-1">Account Settings</h3>
+                        <p class="text-xs text-slate-500">Manage account preferences.</p>
+                    </div>
+                </div>
+                <div class="pt-2">
+                    <button onclick="showToast('Edit Profile clicked!')" class="bg-ums-gold hover:bg-ums-goldHover text-ums-navy font-bold px-6 py-2.5 rounded-xl shadow-sm transition text-sm">
+                        EDIT PROFILE
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
+        <p class="font-semibold text-ums-navy">CampusMart UMS — Student Marketplace Prototype</p>
+        <p class="mt-1">Built with a single HTML file • Ready for GitHub Pages</p>
+    </footer>
+
+    <!-- Floating AI Button -->
+    <button onclick="toggleAiPopup()" title="Open AI Assistant"
+        class="fixed bottom-6 right-6 w-14 h-14 bg-sky-500 hover:bg-sky-600 text-white rounded-full shadow-lg flex items-center justify-center text-2xl transition hover:scale-110 z-50">
+        <i id="ai-bubble-icon" class="fa-solid fa-comment-dots"></i>
+    </button>
+
+    <!-- Floating AI Chat Popup -->
+    <div id="ai-popup" class="hidden fixed bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-96 h-[460px] bg-white border border-slate-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden z-50">
+        <!-- Header -->
+        <div class="bg-ums-navy text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-robot text-ums-gold"></i>
+                <div>
+                    <h3 class="font-bold text-sm leading-tight">CampusMart AI Assistant</h3>
+                    <p class="text-[10px] text-slate-300">Ask about course materials or budget</p>
+                </div>
+            </div>
+            <button onclick="toggleAiPopup()" class="text-slate-300 hover:text-white p-1 focus:outline-none">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <!-- Messages -->
+        <div id="ai-popup-messages" class="flex-grow p-4 overflow-y-auto space-y-3 bg-slate-50">
+            <div class="flex items-start gap-2.5">
+                <div class="w-7 h-7 rounded-full bg-ums-navy text-white flex items-center justify-center flex-shrink-0 text-[10px]">
+                    <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-xs shadow-sm max-w-[85%]">
+                    Hello! What course materials are you looking for? Try typing <strong>"IE12103"</strong> or <strong>"calculator"</strong>.
+                </div>
+            </div>
+        </div>
+        <!-- Input -->
+        <form onsubmit="handleAiPopupSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+            <input id="ai-popup-input" type="text" placeholder="Type a course code or item..." 
+                class="flex-grow px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-ums-navy">
+            <button type="submit" class="bg-ums-navy hover:bg-ums-dark text-white font-bold px-4 py-2 rounded-xl text-xs transition">
+                SEND
+            </button>
+        </form>
+    </div>
+
+    <!-- Custom Toast Message Box (No alert() used!) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-ums-navy text-white px-6 py-3 rounded-xl shadow-xl text-sm font-medium transition-all duration-300 opacity-0 pointer-events-none z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-ums-gold"></i>
+        <span id="toast-msg">Message</span>
+    </div>
+
+    <!-- ================= APPLICATION LOGIC ================= -->
+    <script>
+        // Sample Initial Data (Matching your Design Board)
+        let products = [
+            {
+                id: 1,
+                title: 'Course Textbook: Mandarin',
+                price: 60,
+                category: 'Books',
+                courseCode: 'UB00102',
+                condition: 'Good',
+                seller: 'UMS Student',
+                phone: '011 2556 7894',
+                desc: 'Well-maintained New Practical Chinese Reader textbook suitable for students taking the related Mandarin course.',
+                img: 'https://placehold.co/300x380/991b1b/ffffff?text=Mandarin+Textbook'
+            },
+            {
+                id: 2,
+                title: 'UMS T-shirt',
+                price: 45,
+                category: 'UMS Attire',
+                courseCode: 'N/A',
+                condition: 'Size M',
+                seller: 'Afiq (FKI)',
+                phone: '012 3456 7890',
+                desc: 'Official UMS collared T-shirt, worn only twice. Clean and in great condition.',
+                img: 'https://placehold.co/300x380/1e3a8a/f5c542?text=UMS+T-Shirt'
+            },
+            {
+                id: 3,
+                title: 'Course notes set',
+                price: 15,
+                category: 'Books',
+                courseCode: 'IE12103',
+                condition: 'Good',
+                seller: 'Sarah (FPEP)',
+                phone: '019 8765 4321',
+                desc: 'Complete printed lecture notes and past year exam tips for IE12103. Very helpful for finals!',
+                img: 'https://placehold.co/300x380/475569/ffffff?text=IE12103+Notes'
+            },
+            {
+                id: 4,
+                title: 'Scientific Calculator',
+                price: 45,
+                category: 'Learning equipment',
+                courseCode: 'General',
+                condition: 'Good',
+                seller: 'Daniel (FKJ)',
+                phone: '017 2233 4455',
+                desc: 'Casio scientific calculator with cover. All buttons work smoothly, battery recently replaced.',
+                img: 'https://placehold.co/300x380/0f172a/ffffff?text=Calculator'
+            },
+            {
+                id: 5,
+                title: 'IE12103 Past Year Workbook',
+                price: 25,
+                category: 'Books',
+                courseCode: 'IE12103',
+                condition: 'Like New',
+                seller: 'Mei Ling',
+                phone: '014 9988 7766',
+                desc: 'Lightly used workbook for IE12103. No pen markings inside.',
+                img: 'https://placehold.co/300x380/1d4ed8/ffffff?text=IE12103+Book'
+            }
+        ];
+
+        // Cart starts with 1 item to match your Checkout frame
+        let cart = [products[0]];
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomePopular();
+            renderMarketplace();
+            updateCartUI();
+        });
+
+        // Page Navigation
+        function navigate(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            if (pageId === 'marketplace') renderMarketplace();
+            if (pageId === 'checkout') updateCartUI();
+        }
+
+        // Toast Notification
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Render Product Card HTML
+        function createCardHTML(item) {
+            return `
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 flex gap-4 items-center shadow-sm hover:shadow-md transition">
+                    <img src="${item.img}" alt="${item.title}" class="w-20 h-24 object-cover rounded-xl bg-slate-100 flex-shrink-0"
+                         onerror="this.src='https://placehold.co/100x120/e2e8f0/123163?text=Item'">
+                    <div class="flex-grow min-w-0 space-y-1">
+                        <h3 class="font-bold text-ums-navy text-sm truncate">${item.title}</h3>
+                        <p class="font-extrabold text-slate-900">RM${item.price.toFixed(2)}</p>
+                        <p class="text-xs text-slate-500">${item.condition} • ${item.courseCode}</p>
+                        <button onclick="openProductDetails(${item.id})" class="mt-2 bg-ums-navy hover:bg-ums-dark text-white text-xs font-semibold px-4 py-1.5 rounded-lg transition">
+                            View item
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 01 HOME
+        function renderHomePopular() {
+            const grid = document.getElementById('home-popular-grid');
+            grid.innerHTML = products.slice(0, 3).map(createCardHTML).join('');
+        }
+
+        function handleHomeSearch(e) {
+            e.preventDefault();
+            const q = document.getElementById('home-search-input').value;
+            document.getElementById('market-search-input').value = q;
+            navigate('marketplace');
+        }
+
+        function filterByCategoryAndGo(cat) {
+            document.querySelectorAll('.cat-filter').forEach(cb => cb.checked = (cb.value === cat));
+            navigate('marketplace');
+        }
+
+        // 02 MARKETPLACE
+        function updatePriceFilter(val) {
+            document.getElementById('price-label').textContent = `RM ${val}`;
+            renderMarketplace();
+        }
+
+        function resetFilters() {
+            document.getElementById('market-search-input').value = '';
+            document.getElementById('filter-course').value = '';
+            document.getElementById('filter-price').value = 150;
+            document.getElementById('price-label').textContent = 'RM 150';
+            document.querySelectorAll('.cat-filter').forEach(cb => cb.checked = false);
+            renderMarketplace();
+        }
+
+        function renderMarketplace() {
+            const query = document.getElementById('market-search-input').value.toLowerCase();
+            const course = document.getElementById('filter-course').value.toLowerCase();
+            const maxPrice = parseFloat(document.getElementById('filter-price').value);
+            const checkedCats = Array.from(document.querySelectorAll('.cat-filter:checked')).map(cb => cb.value);
+
+            const filtered = products.filter(p => {
+                const matchQuery = !query || p.title.toLowerCase().includes(query) || p.courseCode.toLowerCase().includes(query);
+                const matchCourse = !course || p.courseCode.toLowerCase().includes(course);
+                const matchPrice = p.price <= maxPrice;
+                const matchCat = checkedCats.length === 0 || checkedCats.includes(p.category);
+                return matchQuery && matchCourse && matchPrice && matchCat;
+            });
+
+            const grid = document.getElementById('market-grid');
+            const empty = document.getElementById('market-empty');
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = filtered.map(createCardHTML).join('');
+            }
+        }
+
+        // 03 PRODUCT DETAILS
+        function openProductDetails(id) {
+            const item = products.find(p => p.id === id);
+            if (!item) return;
+
+            document.getElementById('detail-img').src = item.img;
+            document.getElementById('detail-title').textContent = item.title;
+            document.getElementById('detail-price').textContent = `RM${item.price.toFixed(2)}`;
+            document.getElementById('detail-category').textContent = item.category;
+            document.getElementById('detail-course').textContent = item.courseCode !== 'N/A' ? item.courseCode : 'General';
+            document.getElementById('detail-condition').textContent = item.condition;
+            document.getElementById('detail-seller').textContent = item.seller;
+            document.getElementById('detail-phone').textContent = item.phone;
+            document.getElementById('detail-desc').textContent = item.desc;
+
+            const btn = document.getElementById('detail-add-btn');
+            btn.onclick = () => addToCart(item.id);
+
+            navigate('details');
+        }
+
+        // 04 SELL / LIST ITEM
+        function handleSellSubmit(e) {
+            e.preventDefault();
+            const newItem = {
+                id: Date.now(),
+                title: document.getElementById('sell-name').value.trim(),
+                price: parseFloat(document.getElementById('sell-price').value),
+                courseCode: document.getElementById('sell-course').value.trim() || 'General',
+                category: document.getElementById('sell-category').value,
+                condition: document.getElementById('sell-condition').value,
+                seller: 'You (UMS Student)',
+                phone: '011 0000 0000',
+                desc: document.getElementById('sell-desc').value.trim(),
+                img: `https://placehold.co/300x380/123163/f5c542?text=${encodeURIComponent(document.getElementById('sell-name').value.trim().slice(0,12))}`
+            };
+            products.unshift(newItem);
+            e.target.reset();
+            renderHomePopular();
+            showToast('Listing published to Marketplace!');
+            navigate('marketplace');
+        }
+
+        // 05 AI ASSISTANT (Smart Local Matching)
+        function toggleAiPopup() {
+            const popup = document.getElementById('ai-popup');
+            const icon = document.getElementById('ai-bubble-icon');
+            popup.classList.toggle('hidden');
+            if (popup.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-comment-dots';
+            } else {
+                icon.className = 'fa-solid fa-xmark';
+                document.getElementById('ai-popup-input').focus();
+            }
+        }
+
+        function handleAiPopupSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-popup-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const chat = document.getElementById('ai-popup-messages');
+            chat.innerHTML += `
+                <div class="flex justify-end">
+                    <div class="bg-blue-100 text-ums-navy rounded-2xl rounded-tr-none px-3.5 py-2.5 text-xs max-w-[85%]">
+                        ${text}
+                    </div>
+                </div>
+            `;
+            input.value = '';
+            chat.scrollTop = chat.scrollHeight;
+
+            const lower = text.toLowerCase();
+            const priceMatch = lower.match(/rm\s*(\d+)/i);
+            const maxBudget = priceMatch ? parseFloat(priceMatch[1]) : 9999;
+
+            const matches = products.filter(p => {
+                const words = lower.split(/\s+/).filter(w => w.length > 2 && !['need', 'for', 'under', 'want', 'book', 'books'].includes(w));
+                const textMatch = words.some(w => p.title.toLowerCase().includes(w) || p.courseCode.toLowerCase().includes(w) || p.category.toLowerCase().includes(w));
+                return textMatch && p.price <= maxBudget;
+            });
+
+            setTimeout(() => {
+                let replyHTML = '';
+                if (matches.length > 0) {
+                    replyHTML = `
+                        <div class="flex items-start gap-2.5">
+                            <div class="w-7 h-7 rounded-full bg-ums-navy text-white flex items-center justify-center flex-shrink-0 text-[10px]">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 text-xs shadow-sm w-full max-w-[85%] space-y-2">
+                                <p class="font-bold text-ums-navy">I found ${matches.length} listing(s):</p>
+                                ${matches.map(m => `
+                                    <div class="flex items-center justify-between bg-slate-50 p-2 rounded-lg border border-slate-100 gap-2">
+                                        <div class="min-w-0">
+                                            <p class="font-bold text-[11px] text-ums-navy truncate">${m.title}</p>
+                                            <p class="text-[11px] text-slate-600">RM${m.price.toFixed(2)}</p>
+                                        </div>
+                                        <button onclick="openProductDetails(${m.id}); toggleAiPopup();" class="bg-ums-navy text-white text-[10px] font-semibold px-2.5 py-1 rounded-md hover:bg-ums-dark flex-shrink-0">View</button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    replyHTML = `
+                        <div class="flex items-start gap-2.5">
+                            <div class="w-7 h-7 rounded-full bg-ums-navy text-white flex items-center justify-center flex-shrink-0 text-[10px]">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-xs shadow-sm max-w-[85%]">
+                                No exact match found. Try searching for <strong>IE12103</strong>, <strong>Mandarin</strong>, <strong>T-shirt</strong>, or <strong>Calculator</strong>!
+                            </div>
+                        </div>
+                    `;
+                }
+                chat.innerHTML += replyHTML;
+                chat.scrollTop = chat.scrollHeight;
+            }, 350);
+        }
+
+        function handleAiSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const chat = document.getElementById('ai-chat-messages');
+
+            // User bubble
+            chat.innerHTML += `
+                <div class="flex justify-end">
+                    <div class="bg-blue-100 text-ums-navy rounded-2xl rounded-tr-none px-4 py-3 text-sm max-w-[85%]">
+                        ${text}
+                    </div>
+                </div>
+            `;
+            input.value = '';
+            chat.scrollTop = chat.scrollHeight;
+
+            // Simple keyword / budget matching
+            const lower = text.toLowerCase();
+            const priceMatch = lower.match(/rm\s*(\d+)/i);
+            const maxBudget = priceMatch ? parseFloat(priceMatch[1]) : 9999;
+
+            const matches = products.filter(p => {
+                const words = lower.split(/\s+/).filter(w => w.length > 2 && !['need', 'for', 'under', 'want', 'book', 'books'].includes(w));
+                const textMatch = words.some(w => p.title.toLowerCase().includes(w) || p.courseCode.toLowerCase().includes(w) || p.category.toLowerCase().includes(w));
+                return textMatch && p.price <= maxBudget;
+            });
+
+            setTimeout(() => {
+                let replyHTML = '';
+                if (matches.length > 0) {
+                    replyHTML = `
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-ums-navy text-white flex items-center justify-center flex-shrink-0 text-xs">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-4 text-sm shadow-sm w-full max-w-md space-y-3">
+                                <p class="font-bold text-ums-navy">I found ${matches.length} matching listing(s):</p>
+                                ${matches.map(m => `
+                                    <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                                        <div>
+                                            <p class="font-bold text-xs text-ums-navy">${m.title}</p>
+                                            <p class="text-xs text-slate-600">RM${m.price.toFixed(2)} • ${m.courseCode}</p>
+                                        </div>
+                                        <button onclick="openProductDetails(${m.id})" class="bg-ums-navy text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-ums-dark">View</button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    replyHTML = `
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-ums-navy text-white flex items-center justify-center flex-shrink-0 text-xs">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none px-4 py-3 text-sm shadow-sm max-w-[85%]">
+                                I couldn't find an exact match for that right now. Try searching for <strong>IE12103</strong>, <strong>Mandarin</strong>, <strong>T-shirt</strong>, or <strong>Calculator</strong>!
+                            </div>
+                        </div>
+                    `;
+                }
+                chat.innerHTML += replyHTML;
+                chat.scrollTop = chat.scrollHeight;
+            }, 400);
+        }
+
+        // 06 CART & CHECKOUT
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            if (!item) return;
+            cart.push(item);
+            updateCartUI();
+            showToast(`Added "${item.title}" to cart!`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+            showToast('Item removed from cart.');
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-badge').textContent = cart.length;
+            const container = document.getElementById('cart-items-container');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center">
+                        <i class="fa-solid fa-cart-shopping text-4xl text-slate-300 mb-3"></i>
+                        <p class="font-semibold text-slate-600">Your cart is empty.</p>
+                        <button onclick="navigate('marketplace')" class="mt-3 text-sm text-ums-accent font-semibold hover:underline">Browse marketplace</button>
+                    </div>
+                `;
+                document.getElementById('cart-subtotal').textContent = 'RM0.00';
+                document.getElementById('cart-total').textContent = 'RM0.00';
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                subtotal += item.price;
+                return `
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+                        <img src="${item.img}" class="w-16 h-20 object-cover rounded-lg bg-slate-100" alt="${item.title}">
+                        <div class="flex-grow">
+                            <h3 class="font-bold text-ums-navy text-sm">${item.title}</h3>
+                            <p class="text-xs text-slate-500">Quantity: 1 • Seller: ${item.seller}</p>
+                            <p class="font-extrabold text-slate-900 mt-1">RM${item.price.toFixed(2)}</p>
+                        </div>
+                        <button onclick="removeFromCart(${idx})" class="text-xs font-semibold text-red-500 hover:underline px-2 py-1">
+                            Remove item
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cart-subtotal').textContent = `RM${subtotal.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `RM${subtotal.toFixed(2)}`;
+        }
+
+        function handleCheckout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            showToast('Order placed! Contact the seller to arrange campus meetup.');
+            cart = [];
+            updateCartUI();
+        }
+    </script>
+</body>
+</html>

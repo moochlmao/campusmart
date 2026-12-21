@@ -30,14 +30,13 @@
         }
     </script>
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; overflow-x: hidden; }
         .page-view { display: none; animation: fadeIn 0.25s ease-in-out; }
         .page-view.active { display: block; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
@@ -48,20 +47,18 @@
     <!-- ================= TOP NAVIGATION BAR ================= -->
     <header class="bg-ums-navy text-white shadow-md sticky top-0 z-40">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <!-- Logo -->
             <button onclick="navigate('home')" class="flex items-center space-x-2 text-left focus:outline-none">
                 <span class="font-extrabold tracking-tight text-lg sm:text-xl">CAMPUSMART</span>
                 <span class="hidden sm:inline-block text-[10px] font-semibold bg-ums-gold text-ums-navy px-2 py-0.5 rounded-full">UMS</span>
             </button>
 
-            <!-- Desktop Nav Links -->
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
                 <button onclick="navigate('home')" class="nav-link hover:text-ums-gold transition" data-page="home">Home</button>
                 <button onclick="navigate('marketplace')" class="nav-link hover:text-ums-gold transition" data-page="marketplace">Marketplace</button>
                 <button onclick="navigate('sell')" class="nav-link hover:text-ums-gold transition" data-page="sell">Sell</button>
+                <button onclick="navigate('ai')" class="nav-link hover:text-ums-gold transition" data-page="ai">AI Assistant</button>
             </nav>
 
-            <!-- Right Icons (Cart & Profile) -->
             <div class="flex items-center space-x-3 sm:space-x-4">
                 <button onclick="navigate('checkout')" class="relative p-2 hover:bg-ums-dark rounded-full transition" title="Shopping Cart">
                     <i class="fa-solid fa-cart-shopping text-lg"></i>
@@ -73,11 +70,11 @@
             </div>
         </div>
 
-        <!-- Mobile Bottom-of-Header Nav -->
         <div class="md:hidden flex justify-around bg-ums-dark py-2 text-xs font-medium border-t border-white/10">
             <button onclick="navigate('home')" class="px-3 py-1 hover:text-ums-gold">Home</button>
             <button onclick="navigate('marketplace')" class="px-3 py-1 hover:text-ums-gold">Marketplace</button>
             <button onclick="navigate('sell')" class="px-3 py-1 hover:text-ums-gold">Sell</button>
+            <button onclick="navigate('ai')" class="px-3 py-1 hover:text-ums-gold">AI Assistant</button>
         </div>
     </header>
 
@@ -86,7 +83,6 @@
 
         <!-- ==================== 01 HOME PAGE ==================== -->
         <section id="page-home" class="page-view active space-y-8">
-            <!-- Hero Banner -->
             <div class="bg-gradient-to-r from-slate-100 to-blue-50 border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="space-y-4 max-w-xl w-full">
                     <h1 class="text-2xl sm:text-4xl font-extrabold text-ums-navy leading-tight">
@@ -95,11 +91,10 @@
                     <p class="text-slate-600 text-sm sm:text-base">
                         Buy, sell and rent academic items within your campus. Safe, fast, and made for UMS students.
                     </p>
-                    <!-- Search Bar -->
                     <form onsubmit="handleHomeSearch(event)" class="flex flex-col sm:flex-row gap-3 pt-2">
                         <div class="relative flex-grow">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                            <input id="home-search-input" type="text" placeholder="Search products or course codes..." 
+                            <input id="home-search-input" type="text" placeholder="Search products or course codes..."
                                 class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-ums-navy text-sm shadow-sm">
                         </div>
                         <button type="submit" class="bg-ums-gold hover:bg-ums-goldHover text-ums-navy font-bold px-6 py-3 rounded-xl shadow-sm transition whitespace-nowrap">
@@ -112,11 +107,10 @@
                         <i class="fa-solid fa-graduation-cap"></i>
                     </div>
                     <p class="font-bold text-ums-navy">UMS Campus Hub</p>
-                    <p class="text-xs text-slate-500 mt-1">Trusted by students across KK & Labuan campuses.</p>
+                    <p class="text-xs text-slate-500 mt-1">Trusted by students across KK &amp; Labuan campuses.</p>
                 </div>
             </div>
 
-            <!-- Browse Categories -->
             <div class="space-y-4">
                 <h2 class="text-lg font-bold text-ums-navy">Browse categories</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -132,15 +126,12 @@
                 </div>
             </div>
 
-            <!-- Popular Items -->
             <div class="space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="text-lg font-bold text-ums-navy">Popular items</h2>
                     <button onclick="navigate('marketplace')" class="text-sm font-semibold text-ums-accent hover:underline">View all &rarr;</button>
                 </div>
-                <div id="home-popular-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <!-- Rendered dynamically via JS -->
-                </div>
+                <div id="home-popular-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
             </div>
         </section>
 
@@ -151,9 +142,8 @@
                 <p class="text-sm text-slate-500">Browse, filter and compare campus listings</p>
             </div>
 
-            <!-- Search Bar -->
             <div class="flex flex-col sm:flex-row gap-3">
-                <input id="market-search-input" type="text" placeholder="Search by product name or course code (e.g. IE12103)..." 
+                <input id="market-search-input" type="text" placeholder="Search by product name or course code (e.g. IE12103)..."
                     class="flex-grow px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-ums-navy text-sm">
                 <button onclick="renderMarketplace()" class="bg-ums-navy hover:bg-ums-dark text-white font-semibold px-6 py-3 rounded-xl transition">
                     Search
@@ -161,14 +151,12 @@
             </div>
 
             <div class="flex flex-col lg:flex-row gap-6">
-                <!-- Sidebar Filters -->
                 <aside class="lg:w-64 flex-shrink-0 bg-white border border-slate-200 rounded-2xl p-5 space-y-6 h-fit shadow-sm">
                     <div class="flex items-center justify-between">
                         <h3 class="font-bold text-ums-navy text-sm uppercase tracking-wider">Filters</h3>
                         <button onclick="resetFilters()" class="text-xs text-ums-accent hover:underline">Reset</button>
                     </div>
 
-                    <!-- Category -->
                     <div class="space-y-2">
                         <p class="text-sm font-semibold text-slate-700">Category</p>
                         <label class="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
@@ -182,14 +170,12 @@
                         </label>
                     </div>
 
-                    <!-- Course Code -->
                     <div class="space-y-2">
                         <label class="text-sm font-semibold text-slate-700 block">Course code</label>
                         <input id="filter-course" type="text" placeholder="e.g. IE12103" oninput="renderMarketplace()"
                             class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-ums-navy">
                     </div>
 
-                    <!-- Max Price Range -->
                     <div class="space-y-2">
                         <div class="flex justify-between text-sm font-semibold text-slate-700">
                             <span>Max Price</span>
@@ -204,11 +190,8 @@
                     </div>
                 </aside>
 
-                <!-- Listings Grid -->
                 <div class="flex-grow">
-                    <div id="market-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <!-- Rendered dynamically via JS -->
-                    </div>
+                    <div id="market-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
                     <div id="market-empty" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
                         <i class="fa-solid fa-box-open text-4xl text-slate-300 mb-3"></i>
                         <p class="font-semibold text-slate-600">No items match your filters.</p>
@@ -225,7 +208,6 @@
             </button>
 
             <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Left: Image -->
                 <div class="space-y-4">
                     <div class="bg-slate-100 rounded-xl p-6 flex items-center justify-center border border-slate-200">
                         <img id="detail-img" src="" alt="Product" class="max-h-72 object-contain rounded-lg shadow-sm"
@@ -237,7 +219,6 @@
                     </div>
                 </div>
 
-                <!-- Right: Details -->
                 <div class="flex flex-col justify-between space-y-6">
                     <div class="space-y-4">
                         <div>
@@ -246,7 +227,7 @@
                             <h1 id="detail-title" class="text-2xl sm:text-3xl font-extrabold text-ums-navy"></h1>
                         </div>
                         <p id="detail-price" class="text-3xl font-extrabold text-slate-900"></p>
-                        
+
                         <div class="border-t border-slate-100 pt-4">
                             <h3 class="text-sm font-bold text-slate-700 mb-1">Description</h3>
                             <p id="detail-desc" class="text-sm text-slate-600 leading-relaxed"></p>
@@ -276,24 +257,22 @@
 
             <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
                 <form onsubmit="handleSellSubmit(event)" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Left: Preview Image -->
                     <div class="md:col-span-1 flex flex-col items-center justify-center bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl p-6 text-center">
                         <i class="fa-solid fa-camera text-3xl text-slate-400 mb-2"></i>
                         <p class="text-sm font-semibold text-slate-600">Item Photo</p>
                         <p class="text-xs text-slate-400 mt-1">Prototype automatically assigns a clean placeholder image.</p>
                     </div>
 
-                    <!-- Right: Form Inputs -->
                     <div class="md:col-span-2 space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-1">Product name *</label>
-                                <input id="sell-name" type="text" required placeholder="e.g. Calculus Textbook" 
+                                <input id="sell-name" type="text" required placeholder="e.g. Calculus Textbook"
                                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ums-navy">
                             </div>
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-1">Price (RM) *</label>
-                                <input id="sell-price" type="number" min="1" step="0.5" required placeholder="e.g. 30" 
+                                <input id="sell-price" type="number" min="1" step="0.5" required placeholder="e.g. 30"
                                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ums-navy">
                             </div>
                         </div>
@@ -301,7 +280,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-1">Course code (Optional)</label>
-                                <input id="sell-course" type="text" placeholder="e.g. IE12103" 
+                                <input id="sell-course" type="text" placeholder="e.g. IE12103"
                                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ums-navy">
                             </div>
                             <div>
@@ -348,28 +327,13 @@
                 <p class="text-sm text-slate-500">Ask about course materials, sizes or your budget.</p>
             </div>
 
-            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col h-[500px] overflow-hidden">
-                <!-- Chat Messages Area -->
-                <div id="ai-chat-messages" class="flex-grow p-5 overflow-y-auto space-y-4 bg-slate-50">
-                    <!-- Welcome Message -->
-                    <div class="flex items-start gap-3">
-                        <div class="w-8 h-8 rounded-full bg-ums-navy text-white flex items-center justify-center flex-shrink-0 text-xs">
-                            <i class="fa-solid fa-sparkles"></i>
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none px-4 py-3 text-sm shadow-sm max-w-[85%]">
-                            Hello! What course materials are you looking for? Try typing something like <strong>"I need books for IE12103 under RM30"</strong> or <strong>"calculator"</strong>.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Input Area -->
-                <form onsubmit="handleAiSubmit(event)" class="p-4 bg-white border-t border-slate-200 flex gap-3">
-                    <input id="ai-input" type="text" placeholder="Type a course code or item request..." 
-                        class="flex-grow px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ums-navy">
-                    <button type="submit" class="bg-ums-navy hover:bg-ums-dark text-white font-bold px-6 py-3 rounded-xl transition">
-                        SEND
-                    </button>
-                </form>
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                <iframe
+                    id="ai-assistant-frame"
+                    src="campusmart_ai_assistant_ums.html"
+                    title="CampusMart AI Assistant"
+                    class="w-full h-[760px] border-0"
+                ></iframe>
             </div>
         </section>
 
@@ -381,12 +345,8 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Cart Items List -->
-                <div class="lg:col-span-2 space-y-4" id="cart-items-container">
-                    <!-- Rendered dynamically -->
-                </div>
+                <div class="lg:col-span-2 space-y-4" id="cart-items-container"></div>
 
-                <!-- Order Summary -->
                 <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm h-fit space-y-4">
                     <h2 class="text-lg font-bold text-ums-navy border-b border-slate-100 pb-3">Order summary</h2>
                     <div class="flex justify-between text-sm">
@@ -454,9 +414,7 @@
                 <h1 class="text-2xl font-bold text-ums-navy">My Orders</h1>
                 <p class="text-sm text-slate-500">Track items you have ordered and arrange campus meetups</p>
             </div>
-            <div id="orders-container" class="space-y-4">
-                <!-- Rendered dynamically via JS -->
-            </div>
+            <div id="orders-container" class="space-y-4"></div>
         </section>
 
         <!-- ==================== 09 MY LISTINGS ==================== -->
@@ -473,9 +431,7 @@
                     <i class="fa-solid fa-plus mr-1"></i> Post new item
                 </button>
             </div>
-            <div id="my-listings-container" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <!-- Rendered dynamically via JS -->
-            </div>
+            <div id="my-listings-container" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
         </section>
 
         <!-- ==================== 10 EDIT PROFILE ==================== -->
@@ -531,7 +487,7 @@
             <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm max-w-2xl space-y-6">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                     <div>
-                        <h3 class="font-bold text-ums-navy text-sm">Order & Meetup Notifications</h3>
+                        <h3 class="font-bold text-ums-navy text-sm">Order &amp; Meetup Notifications</h3>
                         <p class="text-xs text-slate-500">Receive alerts when someone messages you or buys an item.</p>
                     </div>
                     <input type="checkbox" checked class="w-5 h-5 accent-ums-navy cursor-pointer">
@@ -570,52 +526,43 @@
     <!-- ================= FOOTER ================= -->
     <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
         <p class="font-semibold text-ums-navy">CampusMart UMS — Student Marketplace Prototype</p>
-        <p class="mt-1">Built with a single HTML file • Ready for GitHub Pages</p>
+        <p class="mt-1">Built with a single HTML file &bull; Ready for GitHub Pages</p>
     </footer>
 
     <!-- Floating AI Button -->
     <button onclick="toggleAiPopup()" title="Open AI Assistant"
-        class="fixed bottom-6 right-6 w-14 h-14 bg-sky-500 hover:bg-sky-600 text-white rounded-full shadow-lg flex items-center justify-center text-2xl transition hover:scale-110 z-50">
-        <i id="ai-bubble-icon" class="fa-solid fa-comment-dots"></i>
+        class="fixed bottom-6 right-6 w-14 h-14 bg-ums-navy hover:bg-ums-dark border-2 border-ums-gold text-white rounded-full shadow-lg flex items-center justify-center text-2xl transition hover:scale-110 z-50">
+        <i id="ai-bubble-icon" class="fa-solid fa-robot text-ums-gold"></i>
     </button>
 
-    <!-- Floating AI Chat Popup -->
-    <div id="ai-popup" class="hidden fixed bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-96 h-[460px] bg-white border border-slate-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden z-50">
-        <!-- Header -->
-        <div class="bg-ums-navy text-white px-4 py-3 flex items-center justify-between">
+    <!-- Floating AI Chat Popup (Embeds Full CampusMart AI Assistant) -->
+    <div id="ai-popup" class="hidden fixed bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-[440px] h-[580px] max-h-[75vh] bg-white border border-slate-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden z-50">
+        <div class="bg-ums-navy text-white px-4 py-3 flex items-center justify-between border-b-2 border-ums-gold">
             <div class="flex items-center gap-2">
                 <i class="fa-solid fa-robot text-ums-gold"></i>
                 <div>
                     <h3 class="font-bold text-sm leading-tight">CampusMart AI Assistant</h3>
-                    <p class="text-[10px] text-slate-300">Ask about course materials or budget</p>
+                    <p class="text-[10px] text-slate-300">Smart match, filters &amp; budget search</p>
                 </div>
             </div>
-            <button onclick="toggleAiPopup()" class="text-slate-300 hover:text-white p-1 focus:outline-none">
-                <i class="fa-solid fa-xmark text-lg"></i>
-            </button>
-        </div>
-        <!-- Messages -->
-        <div id="ai-popup-messages" class="flex-grow p-4 overflow-y-auto space-y-3 bg-slate-50">
-            <div class="flex items-start gap-2.5">
-                <div class="w-7 h-7 rounded-full bg-ums-navy text-white flex items-center justify-center flex-shrink-0 text-[10px]">
-                    <i class="fa-solid fa-sparkles"></i>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-xs shadow-sm max-w-[85%]">
-                    Hello! What course materials are you looking for? Try typing <strong>"IE12103"</strong> or <strong>"calculator"</strong>.
-                </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleAiPopup(); navigate('ai');" title="Open full view" class="text-slate-200 hover:text-ums-gold text-xs font-semibold px-2 py-1 rounded bg-white/10">
+                    Full view
+                </button>
+                <button onclick="toggleAiPopup()" title="Close AI Assistant" class="text-slate-300 hover:text-white p-1 focus:outline-none">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
             </div>
         </div>
-        <!-- Input -->
-        <form onsubmit="handleAiPopupSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
-            <input id="ai-popup-input" type="text" placeholder="Type a course code or item..." 
-                class="flex-grow px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-ums-navy">
-            <button type="submit" class="bg-ums-navy hover:bg-ums-dark text-white font-bold px-4 py-2 rounded-xl text-xs transition">
-                SEND
-            </button>
-        </form>
+        <iframe
+            id="ai-popup-frame"
+            src="campusmart_ai_assistant_ums.html"
+            title="CampusMart AI Assistant Popup"
+            class="w-full flex-grow border-0"
+        ></iframe>
     </div>
 
-    <!-- Custom Toast Message Box (No alert() used!) -->
+    <!-- Custom Toast Message Box -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-ums-navy text-white px-6 py-3 rounded-xl shadow-xl text-sm font-medium transition-all duration-300 opacity-0 pointer-events-none z-50 flex items-center gap-2">
         <i class="fa-solid fa-circle-check text-ums-gold"></i>
         <span id="toast-msg">Message</span>
@@ -623,7 +570,6 @@
 
     <!-- ================= APPLICATION LOGIC ================= -->
     <script>
-        // Sample Initial Data (Matching your Design Board)
         let products = [
             {
                 id: 1,
@@ -687,16 +633,15 @@
             }
         ];
 
-        // Cart starts empty when opening the website
         let cart = [];
 
-        // User Profile & Orders State
         let userProfile = {
             name: 'Student Name',
             role: 'UMS Student',
             email: 'student@ums.edu.my',
             phone: '011 0000 0000'
         };
+
         let orders = [
             {
                 id: 'ORD-1024',
@@ -707,15 +652,6 @@
             }
         ];
 
-        // Initialize App
-        document.addEventListener('DOMContentLoaded', () => {
-            renderHomePopular();
-            renderMarketplace();
-            updateCartUI();
-            renderProfileUI();
-        });
-
-        // Page Navigation
         function navigate(pageId) {
             document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
             const target = document.getElementById(`page-${pageId}`);
@@ -730,7 +666,6 @@
             if (pageId === 'edit-profile') populateEditProfileForm();
         }
 
-        // Toast Notification
         let toastTimer;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -742,7 +677,6 @@
             }, 3000);
         }
 
-        // Render Product Card HTML
         function createCardHTML(item) {
             return `
                 <div class="bg-white border border-slate-200 rounded-2xl p-4 flex gap-4 items-center shadow-sm hover:shadow-md transition">
@@ -751,7 +685,7 @@
                     <div class="flex-grow min-w-0 space-y-1">
                         <h3 class="font-bold text-ums-navy text-sm truncate">${item.title}</h3>
                         <p class="font-extrabold text-slate-900">RM${item.price.toFixed(2)}</p>
-                        <p class="text-xs text-slate-500">${item.condition} • ${item.courseCode}</p>
+                        <p class="text-xs text-slate-500">${item.condition} &bull; ${item.courseCode}</p>
                         <button onclick="openProductDetails(${item.id})" class="mt-2 bg-ums-navy hover:bg-ums-dark text-white text-xs font-semibold px-4 py-1.5 rounded-lg transition">
                             View item
                         </button>
@@ -760,7 +694,6 @@
             `;
         }
 
-        // 01 HOME
         function renderHomePopular() {
             const grid = document.getElementById('home-popular-grid');
             grid.innerHTML = products.slice(0, 3).map(createCardHTML).join('');
@@ -778,7 +711,6 @@
             navigate('marketplace');
         }
 
-        // 02 MARKETPLACE
         function updatePriceFilter(val) {
             document.getElementById('price-label').textContent = `RM ${val}`;
             renderMarketplace();
@@ -794,8 +726,8 @@
         }
 
         function renderMarketplace() {
-            const query = document.getElementById('market-search-input').value.toLowerCase();
-            const course = document.getElementById('filter-course').value.toLowerCase();
+            const query = document.getElementById('market-search-input').value.toLowerCase().trim();
+            const course = document.getElementById('filter-course').value.toLowerCase().trim();
             const maxPrice = parseFloat(document.getElementById('filter-price').value);
             const checkedCats = Array.from(document.querySelectorAll('.cat-filter:checked')).map(cb => cb.value);
 
@@ -818,7 +750,17 @@
             }
         }
 
-        // 03 PRODUCT DETAILS
+        function toggleAiPopup() {
+            const popup = document.getElementById('ai-popup');
+            const icon = document.getElementById('ai-bubble-icon');
+            popup.classList.toggle('hidden');
+            if (popup.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-robot text-ums-gold';
+            } else {
+                icon.className = 'fa-solid fa-xmark text-white';
+            }
+        }
+
         function openProductDetails(id) {
             const item = products.find(p => p.id === id);
             if (!item) return;
@@ -839,20 +781,20 @@
             navigate('details');
         }
 
-        // 04 SELL / LIST ITEM
         function handleSellSubmit(e) {
             e.preventDefault();
+            const title = document.getElementById('sell-name').value.trim();
             const newItem = {
                 id: Date.now(),
-                title: document.getElementById('sell-name').value.trim(),
+                title,
                 price: parseFloat(document.getElementById('sell-price').value),
                 courseCode: document.getElementById('sell-course').value.trim() || 'General',
                 category: document.getElementById('sell-category').value,
                 condition: document.getElementById('sell-condition').value,
                 seller: 'You (UMS Student)',
-                phone: '011 0000 0000',
+                phone: userProfile.phone || '011 0000 0000',
                 desc: document.getElementById('sell-desc').value.trim(),
-                img: `https://placehold.co/300x380/123163/f5c542?text=${encodeURIComponent(document.getElementById('sell-name').value.trim().slice(0,12))}`
+                img: `https://placehold.co/300x380/123163/f5c542?text=${encodeURIComponent(title.slice(0, 12))}`
             };
             products.unshift(newItem);
             e.target.reset();
@@ -861,155 +803,6 @@
             navigate('marketplace');
         }
 
-        // 05 AI ASSISTANT (Smart Local Matching)
-        function toggleAiPopup() {
-            const popup = document.getElementById('ai-popup');
-            const icon = document.getElementById('ai-bubble-icon');
-            popup.classList.toggle('hidden');
-            if (popup.classList.contains('hidden')) {
-                icon.className = 'fa-solid fa-comment-dots';
-            } else {
-                icon.className = 'fa-solid fa-xmark';
-                document.getElementById('ai-popup-input').focus();
-            }
-        }
-
-        function handleAiPopupSubmit(e) {
-            e.preventDefault();
-            const input = document.getElementById('ai-popup-input');
-            const text = input.value.trim();
-            if (!text) return;
-
-            const chat = document.getElementById('ai-popup-messages');
-            chat.innerHTML += `
-                <div class="flex justify-end">
-                    <div class="bg-blue-100 text-ums-navy rounded-2xl rounded-tr-none px-3.5 py-2.5 text-xs max-w-[85%]">
-                        ${text}
-                    </div>
-                </div>
-            `;
-            input.value = '';
-            chat.scrollTop = chat.scrollHeight;
-
-            const lower = text.toLowerCase();
-            const priceMatch = lower.match(/rm\s*(\d+)/i);
-            const maxBudget = priceMatch ? parseFloat(priceMatch[1]) : 9999;
-
-            const matches = products.filter(p => {
-                const words = lower.split(/\s+/).filter(w => w.length > 2 && !['need', 'for', 'under', 'want', 'book', 'books'].includes(w));
-                const textMatch = words.some(w => p.title.toLowerCase().includes(w) || p.courseCode.toLowerCase().includes(w) || p.category.toLowerCase().includes(w));
-                return textMatch && p.price <= maxBudget;
-            });
-
-            setTimeout(() => {
-                let replyHTML = '';
-                if (matches.length > 0) {
-                    replyHTML = `
-                        <div class="flex items-start gap-2.5">
-                            <div class="w-7 h-7 rounded-full bg-ums-navy text-white flex items-center justify-center flex-shrink-0 text-[10px]">
-                                <i class="fa-solid fa-sparkles"></i>
-                            </div>
-                            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 text-xs shadow-sm w-full max-w-[85%] space-y-2">
-                                <p class="font-bold text-ums-navy">I found ${matches.length} listing(s):</p>
-                                ${matches.map(m => `
-                                    <div class="flex items-center justify-between bg-slate-50 p-2 rounded-lg border border-slate-100 gap-2">
-                                        <div class="min-w-0">
-                                            <p class="font-bold text-[11px] text-ums-navy truncate">${m.title}</p>
-                                            <p class="text-[11px] text-slate-600">RM${m.price.toFixed(2)}</p>
-                                        </div>
-                                        <button onclick="openProductDetails(${m.id}); toggleAiPopup();" class="bg-ums-navy text-white text-[10px] font-semibold px-2.5 py-1 rounded-md hover:bg-ums-dark flex-shrink-0">View</button>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    replyHTML = `
-                        <div class="flex items-start gap-2.5">
-                            <div class="w-7 h-7 rounded-full bg-ums-navy text-white flex items-center justify-center flex-shrink-0 text-[10px]">
-                                <i class="fa-solid fa-sparkles"></i>
-                            </div>
-                            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-xs shadow-sm max-w-[85%]">
-                                No exact match found. Try searching for <strong>IE12103</strong>, <strong>Mandarin</strong>, <strong>T-shirt</strong>, or <strong>Calculator</strong>!
-                            </div>
-                        </div>
-                    `;
-                }
-                chat.innerHTML += replyHTML;
-                chat.scrollTop = chat.scrollHeight;
-            }, 350);
-        }
-
-        function handleAiSubmit(e) {
-            e.preventDefault();
-            const input = document.getElementById('ai-input');
-            const text = input.value.trim();
-            if (!text) return;
-
-            const chat = document.getElementById('ai-chat-messages');
-
-            // User bubble
-            chat.innerHTML += `
-                <div class="flex justify-end">
-                    <div class="bg-blue-100 text-ums-navy rounded-2xl rounded-tr-none px-4 py-3 text-sm max-w-[85%]">
-                        ${text}
-                    </div>
-                </div>
-            `;
-            input.value = '';
-            chat.scrollTop = chat.scrollHeight;
-
-            // Simple keyword / budget matching
-            const lower = text.toLowerCase();
-            const priceMatch = lower.match(/rm\s*(\d+)/i);
-            const maxBudget = priceMatch ? parseFloat(priceMatch[1]) : 9999;
-
-            const matches = products.filter(p => {
-                const words = lower.split(/\s+/).filter(w => w.length > 2 && !['need', 'for', 'under', 'want', 'book', 'books'].includes(w));
-                const textMatch = words.some(w => p.title.toLowerCase().includes(w) || p.courseCode.toLowerCase().includes(w) || p.category.toLowerCase().includes(w));
-                return textMatch && p.price <= maxBudget;
-            });
-
-            setTimeout(() => {
-                let replyHTML = '';
-                if (matches.length > 0) {
-                    replyHTML = `
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 rounded-full bg-ums-navy text-white flex items-center justify-center flex-shrink-0 text-xs">
-                                <i class="fa-solid fa-sparkles"></i>
-                            </div>
-                            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-4 text-sm shadow-sm w-full max-w-md space-y-3">
-                                <p class="font-bold text-ums-navy">I found ${matches.length} matching listing(s):</p>
-                                ${matches.map(m => `
-                                    <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                                        <div>
-                                            <p class="font-bold text-xs text-ums-navy">${m.title}</p>
-                                            <p class="text-xs text-slate-600">RM${m.price.toFixed(2)} • ${m.courseCode}</p>
-                                        </div>
-                                        <button onclick="openProductDetails(${m.id})" class="bg-ums-navy text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-ums-dark">View</button>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    replyHTML = `
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 rounded-full bg-ums-navy text-white flex items-center justify-center flex-shrink-0 text-xs">
-                                <i class="fa-solid fa-sparkles"></i>
-                            </div>
-                            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none px-4 py-3 text-sm shadow-sm max-w-[85%]">
-                                I couldn't find an exact match for that right now. Try searching for <strong>IE12103</strong>, <strong>Mandarin</strong>, <strong>T-shirt</strong>, or <strong>Calculator</strong>!
-                            </div>
-                        </div>
-                    `;
-                }
-                chat.innerHTML += replyHTML;
-                chat.scrollTop = chat.scrollHeight;
-            }, 400);
-        }
-
-        // 06 CART & CHECKOUT
         function addToCart(id) {
             const item = products.find(p => p.id === id);
             if (!item) return;
@@ -1027,7 +820,7 @@
         function updateCartUI() {
             document.getElementById('cart-badge').textContent = cart.length;
             const container = document.getElementById('cart-items-container');
-            
+
             if (cart.length === 0) {
                 container.innerHTML = `
                     <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center">
@@ -1049,7 +842,7 @@
                         <img src="${item.img}" class="w-16 h-20 object-cover rounded-lg bg-slate-100" alt="${item.title}">
                         <div class="flex-grow">
                             <h3 class="font-bold text-ums-navy text-sm">${item.title}</h3>
-                            <p class="text-xs text-slate-500">Quantity: 1 • Seller: ${item.seller}</p>
+                            <p class="text-xs text-slate-500">Quantity: 1 &bull; Seller: ${item.seller}</p>
                             <p class="font-extrabold text-slate-900 mt-1">RM${item.price.toFixed(2)}</p>
                         </div>
                         <button onclick="removeFromCart(${idx})" class="text-xs font-semibold text-red-500 hover:underline px-2 py-1">
@@ -1073,7 +866,7 @@
                 id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
                 date: 'Just now',
                 status: 'Pending meetup',
-                total: total,
+                total,
                 items: [...cart]
             });
             showToast('Order placed! View it anytime in My Orders.');
@@ -1082,7 +875,6 @@
             navigate('orders');
         }
 
-        // 08 MY ORDERS
         function renderOrders() {
             const container = document.getElementById('orders-container');
             if (orders.length === 0) {
@@ -1124,7 +916,6 @@
             `).join('');
         }
 
-        // 09 MY LISTINGS
         function renderMyListings() {
             const container = document.getElementById('my-listings-container');
             const myItems = products.filter(p => p.seller.startsWith('You'));
@@ -1144,7 +935,7 @@
                     <div class="flex-grow min-w-0 space-y-1">
                         <h3 class="font-bold text-ums-navy text-sm truncate">${item.title}</h3>
                         <p class="font-extrabold text-slate-900">RM${item.price.toFixed(2)}</p>
-                        <p class="text-xs text-slate-500">${item.condition} • ${item.courseCode}</p>
+                        <p class="text-xs text-slate-500">${item.condition} &bull; ${item.courseCode}</p>
                         <div class="flex items-center gap-2 pt-1">
                             <button onclick="openProductDetails(${item.id})" class="bg-ums-navy hover:bg-ums-dark text-white text-xs font-semibold px-3 py-1 rounded-lg transition">View</button>
                             <button onclick="deleteListing(${item.id})" class="text-xs font-semibold text-red-500 hover:underline px-2 py-1">Delete</button>
@@ -1161,7 +952,6 @@
             showToast('Listing removed.');
         }
 
-        // 10 EDIT PROFILE
         function renderProfileUI() {
             document.getElementById('profile-display-name').textContent = userProfile.name;
             document.getElementById('profile-display-role').textContent = userProfile.role;
@@ -1185,6 +975,42 @@
             showToast('Profile updated successfully!');
             navigate('profile');
         }
+
+        // Bridge iframe events into main cart
+        ['ai-assistant-frame', 'ai-popup-frame'].forEach(id => {
+            const frame = document.getElementById(id);
+            if (!frame) return;
+            frame.addEventListener('load', () => {
+                try {
+                    frame.contentWindow.addEventListener('cm:addToCart', (e) => {
+                        const aiItem = e.detail;
+                        if (!aiItem) return;
+                        cart.push({
+                            id: aiItem.id || Date.now(),
+                            title: aiItem.title,
+                            price: Number(aiItem.priceRM) || 0,
+                            category: aiItem.category || 'Books',
+                            courseCode: aiItem.courseCode || 'General',
+                            condition: aiItem.condition || 'Good',
+                            seller: aiItem.sellerAlias || 'UMS Student',
+                            phone: '011 0000 0000',
+                            desc: aiItem.whyRecommended || '',
+                            img: `https://placehold.co/300x380/123163/f5c542?text=${encodeURIComponent((aiItem.title || 'Item').slice(0, 12))}`
+                        });
+                        updateCartUI();
+                        showToast(`Added "${aiItem.title}" to cart!`);
+                    });
+                } catch (err) {
+                    console.warn('AI iframe event bridge skipped:', err);
+                }
+            });
+        });
+
+        // Initial render
+        renderHomePopular();
+        renderMarketplace();
+        updateCartUI();
+        renderProfileUI();
     </script>
 </body>
 </html>
